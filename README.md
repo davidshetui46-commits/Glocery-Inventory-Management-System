@@ -19,14 +19,14 @@ A web-based grocery inventory management system built with Spring Boot, Thymelea
 
 ## Tech Stack
 
-| Layer | Technology |
-| --- | --- |
-| Language | Java 21 (runs on JDK 21+) |
+| Layer     | Technology                                                   |
+| --------- | ------------------------------------------------------------ |
+| Language  | Java 21 (runs on JDK 21+)                                    |
 | Framework | Spring Boot 4.0.10 (Web MVC, Security, Data JPA, Validation) |
-| View | Thymeleaf + Thymeleaf Spring Security extras |
-| Database | MySQL 8.x or MariaDB 10.4+ |
-| Build | Maven Wrapper (`mvnw`, `mvnw.cmd`) |
-| Charts | Chart.js 4 (CDN) |
+| View      | Thymeleaf + Thymeleaf Spring Security extras                 |
+| Database  | MySQL 8.x or MariaDB 10.4+                                   |
+| Build     | Maven Wrapper (`mvnw`, `mvnw.cmd`)                       |
+| Charts    | Chart.js 4 (CDN)                                             |
 
 ## Prerequisites
 
@@ -57,12 +57,12 @@ server.port=8081
 .\mvnw.cmd spring-boot:run
 ```
 
-4. Open <http://localhost:8081> and log in.
+4. Open [http://localhost:8081](http://localhost:8081) and log in.
 
 Default administrator (created automatically when no ADMIN user exists):
 
-| Username | Password |
-| --- | --- |
+| Username  | Password      |
+| --------- | ------------- |
 | `admin` | `Admin@123` |
 
 Change the password immediately after the first login (`My Profile` -> change password).
@@ -71,14 +71,14 @@ On Linux/macOS use `./mvnw spring-boot:run` (run `chmod +x mvnw` once if needed)
 
 ## Roles
 
-| Capability | ADMIN | STAFF | USER |
-| --- | --- | --- | --- |
-| Dashboard, reports, inventory view | Yes | Yes | Yes (read-only) |
-| Create/update/delete categories, suppliers, products | Yes | Yes | No |
-| Receive stock, record sales | Yes | Yes | No |
-| Settings | Yes | No | No |
-| User management | Yes | No | No |
-| Profile and password | Yes | Yes | Yes |
+| Capability                                           | ADMIN | STAFF | USER            |
+| ---------------------------------------------------- | ----- | ----- | --------------- |
+| Dashboard, reports, inventory view                   | Yes   | Yes   | Yes (read-only) |
+| Create/update/delete categories, suppliers, products | Yes   | Yes   | No              |
+| Receive stock, record sales                          | Yes   | Yes   | No              |
+| Settings                                             | Yes   | No    | No              |
+| User management                                      | Yes   | No    | No              |
+| Profile and password                                 | Yes   | Yes   | Yes             |
 
 Users who register through the public form are created as `STAFF` with `ACTIVE` status. A `USER` cannot perform mutations (server-side enforcement); read-only pages remain accessible.
 

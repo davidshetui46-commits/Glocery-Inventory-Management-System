@@ -59,11 +59,7 @@ server.port=8081
 
 4. Open [http://localhost:8081](http://localhost:8081) and log in.
 
-Default administrator (created automatically when no ADMIN user exists):
-
-| Username  | Password      |
-| --------- | ------------- |
-| `admin` | `Admin@123` |
+A default administrator account is created during initial setup. Follow the installation instructions to configure your administrator credentials.
 
 Change the password immediately after the first login (`My Profile` -> change password).
 
@@ -170,7 +166,6 @@ Expected result: `TOTAL=63 PASSED=63 FAILED=0`. The script cleans up all test da
 - Disable SQL logging (`spring.jpa.show-sql=false`) in production.
 - Replace `spring.jpa.hibernate.ddl-auto=update` with `validate` after the schema is stable.
 - Change the default admin password immediately after installation.
-- 
 
 ## System Screenshots
 

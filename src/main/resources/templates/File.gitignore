@@ -1,0 +1,21 @@
+# Maven build files
+target/
+
+# IDE files
+.idea/
+*.iml
+
+# VS Code local settings
+.vscode/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration containing secrets
+application-local.properties
+
+# Operating system files
+.DS_Store
+Thumbs.db

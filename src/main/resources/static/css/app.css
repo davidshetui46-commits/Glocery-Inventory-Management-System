@@ -1,0 +1,229 @@
+:root {
+    --brand: #198754;
+    --brand-dark: #146c43;
+    --brand-light: #eaf7f0;
+    --ink: #243b2f;
+    --muted: #6a7d73;
+    --line: #e6ede8;
+    --warn: #f0ad4e;
+    --danger: #d9534f;
+    --info: #4aa3df;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c8d7ce;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ---------- Sidebar icons (masked SVG, inherits text color) ---------- */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.nav-link .badge-soon {
+    margin-left: auto;
+}
+
+.nav-link::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    background-color: currentColor;
+    opacity: 0.92;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-image: var(--ic);
+    mask-image: var(--ic);
+}
+
+.nav-link[href="/dashboard"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='3'%20y='3'%20width='7'%20height='7'%20rx='1'/%3E%3Crect%20x='14'%20y='3'%20width='7'%20height='7'%20rx='1'/%3E%3Crect%20x='3'%20y='14'%20width='7'%20height='7'%20rx='1'/%3E%3Crect%20x='14'%20y='14'%20width='7'%20height='7'%20rx='1'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/categories"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4%206h16M4%2012h16M4%2018h10'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/suppliers"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M3%207h11v8H3zM14%2010h4l3%203v2h-7z'/%3E%3Ccircle%20cx='7'%20cy='18'%20r='1.6'/%3E%3Ccircle%20cx='17'%20cy='18'%20r='1.6'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/products"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M21%208l-9-5-9%205%209%205%209-5z'/%3E%3Cpath%20d='M3%208v8l9%205%209-5V8'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/stock"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12%203l9%205-9%205-9-5z'/%3E%3Cpath%20d='M3%2012l9%205%209-5'/%3E%3Cpath%20d='M3%2016l9%205%209-5'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/sales"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='9'%20cy='20'%20r='1.5'/%3E%3Ccircle%20cx='18'%20cy='20'%20r='1.5'/%3E%3Cpath%20d='M2%203h3l2.5%2012h11l2-8H6'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/reports"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4%2020V4M4%2020h16'/%3E%3Crect%20x='7'%20y='12'%20width='3'%20height='5'/%3E%3Crect%20x='12'%20y='8'%20width='3'%20height='9'/%3E%3Crect%20x='17'%20y='5'%20width='3'%20height='12'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/inventory-reports"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M9%203h6l1%202h3v16H5V5h3z'/%3E%3Cpath%20d='M9%2011h6M9%2015h6'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/notifications"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M18%208a6%206%200%2010-12%200c0%207-3%208-3%208h18s-3-1-3-8'/%3E%3Cpath%20d='M13.7%2021a2%202%200%2001-3.4%200'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/users"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='9'%20cy='8'%20r='3'/%3E%3Cpath%20d='M3%2020a6%206%200%200112%200'/%3E%3Cpath%20d='M16%205a3%203%200%20010%206M21%2020a6%206%200%2000-4-5.6'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/settings"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='12'%20r='3'/%3E%3Cpath%20d='M12%202v3M12%2019v3M4.2%204.2l2.1%202.1M17.7%2017.7l2.1%202.1M2%2012h3M19%2012h3M4.2%2019.8l2.1-2.1M17.7%206.3l2.1-2.1'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/profile"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='8'%20r='4'/%3E%3Cpath%20d='M4%2021a8%208%200%200116%200'/%3E%3C/svg%3E");
+}
+
+.nav-link[href="/"] {
+    --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M3%2011l9-8%209%208'/%3E%3Cpath%20d='M5%2010v10h14V10'/%3E%3C/svg%3E");
+}
+
+/* ---------- Shared form polish ---------- */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--brand) !important;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
+}
+
+button,
+input[type="submit"] {
+    transition: background 0.15s ease, transform 0.05s ease;
+}
+
+button:active,
+input[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+a {
+    transition: color 0.15s ease;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+/* ---------- Reusable accents ---------- */
+.money {
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.kpi {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.kpi-label {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.kpi-value {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1f6a45;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-note {
+    font-size: 12px;
+    color: #8a9a91;
+}
+
+@media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Top-left hamburger: back to dashboard ---------- */
+.hamburger-btn {
+    position: absolute;
+    top: 16px;
+    left: 28px;
+    width: 26px;
+    height: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-decoration: none;
+    cursor: pointer;
+    z-index: 50;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    border-radius: 2px;
+    background: #198754;
+    transition: background 0.15s ease;
+}
+
+.hamburger-btn:hover span { background: #146c43; }
+
+.hamburger-btn:focus-visible {
+    outline: 2px solid #146c43;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* ---------- Inner pages: hide the sidebar, use full width ---------- */
+body.no-sidebar .sidebar { display: none; }
+body.no-sidebar .main { margin-left: 0; width: 100%; padding-top: 56px; }

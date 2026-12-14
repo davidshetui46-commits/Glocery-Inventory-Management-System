@@ -1,0 +1,274 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,70,35,.65), rgba(0,70,35,.65)),
+        url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600");
+    background-size: cover;
+    background-position: center;
+}
+
+.navbar {
+    height: 64px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+}
+
+.logo {
+    color: #08783e;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #08783e;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+.container {
+    min-height: calc(100vh - 64px);
+    display: grid;
+    grid-template-columns: 1fr 430px;
+    align-items: center;
+    gap: 32px;
+    padding: 24px 8%;
+}
+
+.intro {
+    color: white;
+    max-width: 550px;
+}
+
+.intro h1 {
+    font-size: 42px;
+    margin-bottom: 14px;
+}
+
+.intro p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.intro ul {
+    list-style: none;
+    line-height: 2;
+    font-size: 16px;
+}
+
+.card {
+    background: white;
+    padding: 24px 28px;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.2);
+    width: 100%;
+}
+
+.card.login-card {
+    min-height: 380px;
+    padding: 32px 28px;
+}
+
+.card h2 {
+    text-align: center;
+    color: #075c35;
+    margin-bottom: 6px;
+    font-size: 28px;
+}
+
+.card .subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #33483a;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d5ded8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #078443;
+    box-shadow: 0 0 0 3px rgba(7,132,67,.1);
+}
+
+.password-wrapper {
+    position: relative;
+    display: block;
+}
+
+.password-wrapper input {
+    padding-right: 44px !important;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #1f1f1f;
+    padding: 0;
+    margin: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.toggle-password:hover {
+    color: #000;
+    background: transparent;
+}
+
+.toggle-password:focus {
+    outline: none;
+}
+
+.toggle-password svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    pointer-events: none;
+    flex-shrink: 0;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.toggle-password .icon-eye-off {
+    display: none;
+}
+
+.toggle-password.is-visible .icon-eye {
+    display: none;
+}
+
+.toggle-password.is-visible .icon-eye-off {
+    display: block;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #078443;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.submit-btn:hover {
+    background: #075c35;
+}
+
+.bottom-text {
+    text-align: center;
+    margin-top: 14px;
+    color: #666;
+    font-size: 14px;
+}
+
+.bottom-text a {
+    color: #078443;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.error {
+    background: #ffe5e5;
+    color: #b00020;
+}
+
+.success {
+    background: #e0f5e7;
+    color: #08783e;
+}
+
+@media(max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr;
+        padding: 35px 6%;
+    }
+
+    .intro {
+        text-align: center;
+        margin: auto;
+    }
+
+    .intro h1 {
+        font-size: 35px;
+    }
+
+    .card {
+        max-width: 480px;
+        margin: auto;
+    }
+    .toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+}
+
+.toggle-password svg {
+    width: 20px;
+    height: 20px;
+    stroke: #000000;
+    stroke-width: 2;
+}
+}

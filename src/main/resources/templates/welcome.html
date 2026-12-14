@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Glocery Inventory System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #ffffff;
+            color: #17251d;
+        }
+
+        /* NAVBAR */
+        nav {
+            height: 85px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: #08783e;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            margin-right: 8px;
+            font-size: 30px;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: #26352d;
+            font-weight: 600;
+        }
+
+        nav ul a:hover {
+            color: #078443;
+        }
+
+        nav ul a {
+            padding: 8px 4px;
+            transition: color 0.2s ease;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 490px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 30px;
+            padding: 55px 5%;
+            background: linear-gradient(110deg, #f0faf3, #ffffff);
+        }
+
+        .hero-text .tag {
+            display: inline-block;
+            background: #d6f2df;
+            color: #075c35;
+            padding: 11px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            color: #075c35;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #58675e;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 15px 27px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #078443;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #075c35;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid #078443;
+            color: #075c35;
+        }
+
+        .btn-outline:hover {
+            background: #e4f5e9;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 25px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 55px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            color: #075c35;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #68766e;
+            margin-bottom: 35px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .feature-card {
+            padding: 28px 17px;
+            border: 1px solid #e6eee8;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+        }
+
+        .feature-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            color: #15251b;
+        }
+
+        .feature-card p {
+            color: #68766e;
+            line-height: 1.5;
+        }
+
+
+
+        /* RESPONSIVE DESIGN */
+        @media(max-width: 950px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            nav {
+                height: auto;
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 40px 6%;
+            }
+
+            .hero-image img {
+                height: 280px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav>
+    <div class="logo">
+        <span>🛒</span> Glocery Inventory
+    </div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a th:href="@{/login}" href="/login">Login</a></li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <span class="tag">
+            Smart Inventory. Better Business.
+        </span>
+
+        <h1>Glocery Inventory System</h1>
+
+        <p>
+            Manage your grocery store efficiently with our
+            modern inventory management system. Track products,
+            monitor stock, manage sales and grow your business
+            with ease.
+        </p>
+
+    </div>
+
+    <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000"
+          alt="Fresh grocery products in a supermarket">
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="features" id="about">
+
+    <h2 class="section-title">
+        About Our System
+    </h2>
+
+    <p class="section-description">
+        A smarter way to manage grocery store operations.
+    </p>
+
+    <p style="max-width:800px; margin:auto; line-height:1.8; color:#58675e;">
+        Glocery Inventory System helps grocery businesses
+        organize products, monitor available stock, record sales,
+        manage suppliers and receive important inventory alerts.
+        It provides an efficient way to manage daily store activities.
+    </p>
+
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features" id="features">
+
+    <h2 class="section-title">
+        Our System Features
+    </h2>
+
+    <p class="section-description">
+        Everything you need to manage your grocery business.
+    </p>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">📦</div>
+            <h3>Track Stock</h3>
+            <p>
+                Monitor your inventory and available products.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Manage Sales</h3>
+            <p>
+                Record sales and view business reports.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔔</div>
+            <h3>Get Alerts</h3>
+            <p>
+                Identify low-stock and expiring products.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Secure System</h3>
+            <p>
+                Protect system access through user accounts.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Boost Efficiency</h3>
+            <p>
+                Save time and improve daily store operations.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+</body>
+</html>

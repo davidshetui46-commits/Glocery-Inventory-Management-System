@@ -170,3 +170,22 @@ Expected result: `TOTAL=63 PASSED=63 FAILED=0`. The script cleans up all test da
 - Disable SQL logging (`spring.jpa.show-sql=false`) in production.
 - Replace `spring.jpa.hibernate.ddl-auto=update` with `validate` after the schema is stable.
 - Change the default admin password immediately after installation.
+- 
+
+## System Screenshots
+
+### Welcome Page
+
+![Welcome Page](screenshots/welcome-page.png)
+
+### Login Page
+
+![Login Page](screenshots/login-page.png)
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Product Management
+
+![Product Management](screenshots/product-management.png)

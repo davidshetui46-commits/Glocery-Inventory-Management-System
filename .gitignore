@@ -35,3 +35,14 @@ build/
 ### Application logs / local backups ###
 *.log
 backups/
+
+### Secrets / local env ###
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+application-local.properties
+application-*.local.properties
